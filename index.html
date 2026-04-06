@@ -9,239 +9,235 @@
 </head>
 <body>
 
-<div class="app-wrapper">
-  <div class="device" id="app">
+  <div class="app-wrapper">
+    <div class="device" id="app">
 
-    <!-- SELECTOR DE MODO -->
-    <div class="modo-selector">
-      <button class="modo-btn activo" id="modo-cliente" onclick="cambiarModo('cliente')">🛒 Modo Cliente</button>
-      <button class="modo-btn" id="modo-vendedor" onclick="cambiarModo('vendedor')">🏪 Modo Vendedor</button>
-    </div>
-
-    <!-- ================================================
-         VISTA CLIENTE
-    ================================================ -->
-    <div id="vista-cliente">
-
-      <!-- Topbar cliente -->
-      <div class="topbar verde">
-        <div>
-          <h1>Puesto Doña Rosa</h1>
-          <div class="puesto-sub">Mercado Central — Stand 24B</div>
-        </div>
-        <div class="badge-carrito" id="badge-carrito" onclick="irCarrito()">0</div>
+      <!-- SELECTOR DE MODO -->
+      <div class="modo-selector">
+        <button class="modo-btn activo" id="modo-cliente" onclick="cambiarModo('cliente')">🛒 Modo Cliente</button>
+        <button class="modo-btn" id="modo-vendedor" onclick="cambiarModo('vendedor')">🏪 Modo Vendedor</button>
       </div>
 
-      <!-- Tabs cliente -->
-      <div class="tabs" id="tabs-cliente">
-        <div class="tab activo" onclick="cambiarTab('catalogo', this, 'cliente')">Productos</div>
-        <div class="tab" onclick="cambiarTab('carrito', this, 'cliente')">Mi Carrito</div>
-      </div>
+      <!-- ================================================
+          VISTA CLIENTE
+      ================================================ -->
+      <div id="vista-cliente">
 
-      <!-- TAB: CATÁLOGO -->
-      <div class="seccion visible" id="tab-catalogo">
-        <div class="cat-label">🥦 Verduras</div>
-        <div id="prods-verduras"></div>
-        <div class="cat-label">🍎 Frutas</div>
-        <div id="prods-frutas"></div>
-        <div class="cat-label">🛒 Abarrotes</div>
-        <div id="prods-abarrotes"></div>
-      </div>
-
-      <!-- TAB: CARRITO -->
-      <div class="seccion" id="tab-carrito">
-
-        <!-- Estado vacío -->
-        <div class="carrito-vacio" id="carr-vacio">
-          <div class="ico">🛒</div>
-          <div class="tit">Tu carrito está vacío</div>
-          <div class="sub">Agrega productos desde el catálogo</div>
+        <!-- Topbar cliente -->
+        <div class="topbar verde">
+          <div>
+            <h1>Puesto Doña Rosa</h1>
+            <div class="puesto-sub">Mercado Central — Stand 24B</div>
+          </div>
+          <div class="badge-carrito" id="badge-carrito" onclick="irCarrito()">0</div>
         </div>
 
-        <!-- Items y pago -->
-        <div id="carr-items" style="display:none;">
-          <div id="lista-carr"></div>
+        <!-- Tabs cliente -->
+        <div class="tabs" id="tabs-cliente">
+          <div class="tab activo" onclick="cambiarTab('catalogo', this, 'cliente')">Productos</div>
+          <div class="tab" onclick="cambiarTab('carrito', this, 'cliente')">Mi Carrito</div>
+        </div>
 
-          <div class="total-box">
-            <span class="total-label">Total a pagar</span>
-            <span class="total-monto" id="total-monto">S/ 0.00</span>
+        <!-- TAB: CATÁLOGO -->
+        <div class="seccion visible" id="tab-catalogo">
+          <div class="cat-label">🥦 Verduras</div>
+          <div id="prods-verduras"></div>
+          <div class="cat-label">🍎 Frutas</div>
+          <div id="prods-frutas"></div>
+          <div class="cat-label">🛒 Abarrotes</div>
+          <div id="prods-abarrotes"></div>
+        </div>
+
+        <!-- TAB: CARRITO -->
+        <div class="seccion" id="tab-carrito">
+
+          <!-- Estado vacío -->
+          <div class="carrito-vacio" id="carr-vacio">
+            <div class="ico">🛒</div>
+            <div class="tit">Tu carrito está vacío</div>
+            <div class="sub">Agrega productos desde el catálogo</div>
           </div>
 
-          <div class="pago-titulo">Elige cómo pagar</div>
-          <div class="pago-opciones">
-            <div class="pago-opcion" id="op-yape" onclick="seleccionarPago('yape')">
-              <div class="ico">📱</div>
-              <div class="lbl">Yape (anticipado)</div>
+          <!-- Items y pago -->
+          <div id="carr-items" style="display:none;">
+            <div id="lista-carr"></div>
+
+            <div class="total-box">
+              <span class="total-label">Total a pagar</span>
+              <span class="total-monto" id="total-monto">S/ 0.00</span>
             </div>
-            <div class="pago-opcion" id="op-entrega" onclick="seleccionarPago('entrega')">
-              <div class="ico">💵</div>
-              <div class="lbl">Pago al recibir</div>
+
+            <div class="pago-titulo">Elige cómo pagar</div>
+            <div class="pago-opciones">
+              <div class="pago-opcion" id="op-yape" onclick="seleccionarPago('yape')">
+                <div class="ico">📱</div>
+                <div class="lbl">Yape (anticipado)</div>
+              </div>
+              <div class="pago-opcion" id="op-entrega" onclick="seleccionarPago('entrega')">
+                <div class="ico">💵</div>
+                <div class="lbl">Pago al recibir</div>
+              </div>
+            </div>
+
+            <!-- Instrucciones Yape -->
+            <div class="yape-box" id="yape-box">
+              <div class="yape-badge">YAPE</div>
+              <div class="yape-inst">Yapea a este número:</div>
+              <div class="yape-num">987 654 321</div>
+              <div class="yape-nom">Rosa Quispe Mamani</div>
+              <div class="yape-sub">Luego sube el comprobante o marca como pagado</div>
+            </div>
+
+            <!-- Subir comprobante -->
+            <div class="comp-area" id="comp-area" onclick="document.getElementById('file-comp').click()">
+              <div class="ico">📷</div>
+              <p>Toca para subir foto del comprobante</p>
+              <input type="file" id="file-comp" accept="image/*" onchange="comprobanteSubido()" />
+            </div>
+
+            <div class="comp-ok" id="comp-ok">✓ Comprobante recibido</div>
+
+            <button class="btn-pedido" id="btn-confirmar" onclick="confirmarPedido()" disabled>
+              Confirmar pedido →
+            </button>
+          </div>
+
+          <!-- Confirmación de pedido -->
+          <div class="confirmacion" id="confirmacion">
+            <div class="conf-ico">✅</div>
+            <div class="conf-tit">¡Pedido confirmado!</div>
+            <div class="conf-numero" id="num-pedido">#001</div>
+            <div class="conf-sub">Muéstrale este número al vendedor<br>para recoger tu pedido.</div>
+            <div class="conf-estado" id="estado-conf">🕐 En espera de atención</div>
+            <button class="btn-nuevo" onclick="nuevoPedido()">Hacer nuevo pedido</button>
+          </div>
+
+        </div><!-- /tab-carrito -->
+      </div><!-- /vista-cliente -->
+
+
+      <!-- ================================================
+          VISTA VENDEDOR
+      ================================================ -->
+      <div id="vista-vendedor" style="display:none;">
+
+        <!-- Topbar vendedor -->
+        <div class="topbar oscuro">
+          <div>
+            <h1>Panel Vendedor</h1>
+            <div class="puesto-sub">Puesto Doña Rosa — Stand 24B</div>
+          </div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.7);text-align:right;" id="fecha-hoy"></div>
+        </div>
+
+        <!-- Tabs vendedor -->
+        <div class="tabs" id="tabs-vendedor">
+          <div class="tab activo" onclick="cambiarTab('pedidos', this, 'vendedor')">Pedidos</div>
+          <div class="tab" onclick="cambiarTab('resumen', this, 'vendedor')">Resumen</div>
+          <div class="tab" onclick="cambiarTab('config', this, 'vendedor')">Ajustes</div>
+        </div>
+
+        <!-- TAB: PEDIDOS -->
+        <div class="seccion visible" id="tab-pedidos">
+          <div class="alerta-nuevo" id="alerta-nuevo">🔔 ¡Nuevo pedido recibido!</div>
+          <div class="panel-header">
+            <h2>Pedidos de hoy</h2>
+            <span class="badge-pend" id="badge-pend">0 pendientes</span>
+          </div>
+          <div id="lista-pedidos">
+            <div class="empty-pedidos">
+              <div class="ico">📋</div>
+              <div class="tit">Sin pedidos aún</div>
+              <div class="sub">Los pedidos del cliente aparecerán aquí</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: RESUMEN -->
+        <div class="seccion" id="tab-resumen">
+          <div class="resumen-grid" id="resumen-grid"></div>
+          <div class="top-tit">Productos más vendidos hoy</div>
+          <div id="top-prods">
+            <div style="font-size:13px;color:var(--text-hint);padding:10px 0;">Sin datos aún</div>
+          </div>
+        </div>
+
+        <!-- TAB: AJUSTES -->
+        <div class="seccion" id="tab-config">
+
+          <div class="conf-grupo">Datos del puesto</div>
+          <div class="conf-sec">
+            <div class="conf-row">
+              <span class="conf-lbl">Nombre</span>
+              <span class="conf-val">Puesto Doña Rosa</span>
+            </div>
+            <div class="conf-row">
+              <span class="conf-lbl">Stand</span>
+              <span class="conf-val">24B — Mercado Central</span>
+            </div>
+            <div class="conf-row">
+              <span class="conf-lbl">Número Yape</span>
+              <span class="conf-val">987 654 321</span>
+            </div>
+            <div class="conf-row">
+              <span class="conf-lbl">Nombre en Yape</span>
+              <span class="conf-val">Rosa Quispe Mamani</span>
             </div>
           </div>
 
-          <!-- Instrucciones Yape -->
-          <div class="yape-box" id="yape-box">
-            <div class="yape-badge">YAPE</div>
-            <div class="yape-inst">Yapea a este número:</div>
-            <div class="yape-num">987 654 321</div>
-            <div class="yape-nom">Rosa Quispe Mamani</div>
-            <div class="yape-sub">Luego sube el comprobante o marca como pagado</div>
+          <div class="conf-grupo">Notificaciones</div>
+          <div class="conf-sec">
+            <div class="conf-row">
+              <span class="conf-lbl">Sonido nuevos pedidos</span>
+              <button class="switch on" id="sw-sonido" onclick="toggleSwitch('sw-sonido')"></button>
+            </div>
+            <div class="conf-row">
+              <span class="conf-lbl">Vibración al recibir pedido</span>
+              <button class="switch on" id="sw-vibra" onclick="toggleSwitch('sw-vibra')"></button>
+            </div>
+            <div class="conf-row">
+              <span class="conf-lbl">Aceptar pedidos automáticamente</span>
+              <button class="switch" id="sw-auto" onclick="toggleSwitch('sw-auto')"></button>
+            </div>
           </div>
 
-          <!-- Subir comprobante -->
-          <div class="comp-area" id="comp-area" onclick="document.getElementById('file-comp').click()">
-            <div class="ico">📷</div>
-            <p>Toca para subir foto del comprobante</p>
-            <input type="file" id="file-comp" accept="image/*" onchange="comprobanteSubido()" />
+          <div class="conf-grupo">Código QR del puesto</div>
+          <div class="qr-wrap">
+            <svg width="140" height="140" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="50" height="50" rx="4" stroke="#1D9E75" stroke-width="3" fill="none"/>
+              <rect x="12" y="12" width="30" height="30" rx="2" fill="#1D9E75"/>
+              <rect x="68" y="2" width="50" height="50" rx="4" stroke="#1D9E75" stroke-width="3" fill="none"/>
+              <rect x="78" y="12" width="30" height="30" rx="2" fill="#1D9E75"/>
+              <rect x="2" y="68" width="50" height="50" rx="4" stroke="#1D9E75" stroke-width="3" fill="none"/>
+              <rect x="12" y="78" width="30" height="30" rx="2" fill="#1D9E75"/>
+              <rect x="68" y="68" width="6" height="6" fill="#1D9E75"/>
+              <rect x="80" y="68" width="6" height="6" fill="#1D9E75"/>
+              <rect x="92" y="68" width="6" height="6" fill="#1D9E75"/>
+              <rect x="104" y="68" width="12" height="6" fill="#1D9E75"/>
+              <rect x="68" y="80" width="12" height="6" fill="#1D9E75"/>
+              <rect x="86" y="80" width="6" height="6" fill="#1D9E75"/>
+              <rect x="98" y="80" width="18" height="6" fill="#1D9E75"/>
+              <rect x="68" y="92" width="6" height="6" fill="#1D9E75"/>
+              <rect x="80" y="92" width="18" height="6" fill="#1D9E75"/>
+              <rect x="104" y="92" width="12" height="6" fill="#1D9E75"/>
+              <rect x="68" y="104" width="18" height="12" fill="#1D9E75"/>
+              <rect x="92" y="104" width="6" height="12" fill="#1D9E75"/>
+              <rect x="104" y="104" width="12" height="6" fill="#1D9E75"/>
+            </svg>
+            <div class="qr-lbl">Imprime y coloca en tu puesto para que<br>los clientes escaneen y hagan su pedido</div>
+            <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir QR</button>
           </div>
 
-          <div class="comp-ok" id="comp-ok">✓ Comprobante recibido</div>
+        </div><!-- /tab-config -->
+      </div><!-- /vista-vendedor -->
 
-          <button class="btn-pedido" id="btn-confirmar" onclick="confirmarPedido()" disabled>
-            Confirmar pedido →
-          </button>
-        </div>
+    </div><!-- /device -->
+  </div><!-- /app-wrapper -->
 
-        <!-- Confirmación de pedido -->
-        <div class="confirmacion" id="confirmacion">
-          <div class="conf-ico">✅</div>
-          <div class="conf-tit">¡Pedido confirmado!</div>
-          <div class="conf-numero" id="num-pedido">#001</div>
-          <div class="conf-sub">Muéstrale este número al vendedor<br>para recoger tu pedido.</div>
-          <div class="conf-estado" id="estado-conf">🕐 En espera de atención</div>
-          <button class="btn-nuevo" onclick="nuevoPedido()">Hacer nuevo pedido</button>
-        </div>
+  <footer class="footer">
+    © Copyright Marx Lenin Galán Galán 2026
+  </footer>
 
-      </div><!-- /tab-carrito -->
-    </div><!-- /vista-cliente -->
-
-
-    <!-- ================================================
-         VISTA VENDEDOR
-    ================================================ -->
-    <div id="vista-vendedor" style="display:none;">
-
-      <!-- Topbar vendedor -->
-      <div class="topbar oscuro">
-        <div>
-          <h1>Panel Vendedor</h1>
-          <div class="puesto-sub">Puesto Doña Rosa — Stand 24B</div>
-        </div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.7);text-align:right;" id="fecha-hoy"></div>
-      </div>
-
-      <!-- Tabs vendedor -->
-      <div class="tabs" id="tabs-vendedor">
-        <div class="tab activo" onclick="cambiarTab('pedidos', this, 'vendedor')">Pedidos</div>
-        <div class="tab" onclick="cambiarTab('resumen', this, 'vendedor')">Resumen</div>
-        <div class="tab" onclick="cambiarTab('config', this, 'vendedor')">Ajustes</div>
-      </div>
-
-      <!-- TAB: PEDIDOS -->
-      <div class="seccion visible" id="tab-pedidos">
-        <div class="alerta-nuevo" id="alerta-nuevo">🔔 ¡Nuevo pedido recibido!</div>
-        <div class="panel-header">
-          <h2>Pedidos de hoy</h2>
-          <span class="badge-pend" id="badge-pend">0 pendientes</span>
-        </div>
-        <div id="lista-pedidos">
-          <div class="empty-pedidos">
-            <div class="ico">📋</div>
-            <div class="tit">Sin pedidos aún</div>
-            <div class="sub">Los pedidos del cliente aparecerán aquí</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB: RESUMEN -->
-      <div class="seccion" id="tab-resumen">
-        <div class="resumen-grid" id="resumen-grid"></div>
-        <div class="top-tit">Productos más vendidos hoy</div>
-        <div id="top-prods">
-          <div style="font-size:13px;color:var(--text-hint);padding:10px 0;">Sin datos aún</div>
-        </div>
-      </div>
-
-      <!-- TAB: AJUSTES -->
-      <div class="seccion" id="tab-config">
-
-        <div class="conf-grupo">Datos del puesto</div>
-        <div class="conf-sec">
-          <div class="conf-row">
-            <span class="conf-lbl">Nombre</span>
-            <span class="conf-val">Puesto Doña Rosa</span>
-          </div>
-          <div class="conf-row">
-            <span class="conf-lbl">Stand</span>
-            <span class="conf-val">24B — Mercado Central</span>
-          </div>
-          <div class="conf-row">
-            <span class="conf-lbl">Número Yape</span>
-            <span class="conf-val">987 654 321</span>
-          </div>
-          <div class="conf-row">
-            <span class="conf-lbl">Nombre en Yape</span>
-            <span class="conf-val">Rosa Quispe Mamani</span>
-          </div>
-        </div>
-
-        <div class="conf-grupo">Notificaciones</div>
-        <div class="conf-sec">
-          <div class="conf-row">
-            <span class="conf-lbl">Sonido nuevos pedidos</span>
-            <button class="switch on" id="sw-sonido" onclick="toggleSwitch('sw-sonido')"></button>
-          </div>
-          <div class="conf-row">
-            <span class="conf-lbl">Vibración al recibir pedido</span>
-            <button class="switch on" id="sw-vibra" onclick="toggleSwitch('sw-vibra')"></button>
-          </div>
-          <div class="conf-row">
-            <span class="conf-lbl">Aceptar pedidos automáticamente</span>
-            <button class="switch" id="sw-auto" onclick="toggleSwitch('sw-auto')"></button>
-          </div>
-        </div>
-
-        <div class="conf-grupo">Código QR del puesto</div>
-        <div class="qr-wrap">
-          <svg width="140" height="140" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="50" height="50" rx="4" stroke="#1D9E75" stroke-width="3" fill="none"/>
-            <rect x="12" y="12" width="30" height="30" rx="2" fill="#1D9E75"/>
-            <rect x="68" y="2" width="50" height="50" rx="4" stroke="#1D9E75" stroke-width="3" fill="none"/>
-            <rect x="78" y="12" width="30" height="30" rx="2" fill="#1D9E75"/>
-            <rect x="2" y="68" width="50" height="50" rx="4" stroke="#1D9E75" stroke-width="3" fill="none"/>
-            <rect x="12" y="78" width="30" height="30" rx="2" fill="#1D9E75"/>
-            <rect x="68" y="68" width="6" height="6" fill="#1D9E75"/>
-            <rect x="80" y="68" width="6" height="6" fill="#1D9E75"/>
-            <rect x="92" y="68" width="6" height="6" fill="#1D9E75"/>
-            <rect x="104" y="68" width="12" height="6" fill="#1D9E75"/>
-            <rect x="68" y="80" width="12" height="6" fill="#1D9E75"/>
-            <rect x="86" y="80" width="6" height="6" fill="#1D9E75"/>
-            <rect x="98" y="80" width="18" height="6" fill="#1D9E75"/>
-            <rect x="68" y="92" width="6" height="6" fill="#1D9E75"/>
-            <rect x="80" y="92" width="18" height="6" fill="#1D9E75"/>
-            <rect x="104" y="92" width="12" height="6" fill="#1D9E75"/>
-            <rect x="68" y="104" width="18" height="12" fill="#1D9E75"/>
-            <rect x="92" y="104" width="6" height="12" fill="#1D9E75"/>
-            <rect x="104" y="104" width="12" height="6" fill="#1D9E75"/>
-          </svg>
-          <div class="qr-lbl">Imprime y coloca en tu puesto para que<br>los clientes escaneen y hagan su pedido</div>
-          <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir QR</button>
-        </div>
-
-      </div><!-- /tab-config -->
-    </div><!-- /vista-vendedor -->
-
-  </div><!-- /device -->
-</div><!-- /app-wrapper -->
-
-</div> <!-- cierre de contenido -->
-
-<footer class="footer">
-  © Copyright Marx Lenin Galán Galán 2026
-</footer>
-
-</div> <!-- cierre de .app -->
-
-<script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
